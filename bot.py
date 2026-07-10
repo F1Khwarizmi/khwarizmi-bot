@@ -22,7 +22,7 @@ from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandle
 
 # ============ CONFIGURATION ============
 import os
-   BOT_TOKEN = os.environ.get("8758193849:AAFakJ058SgRLV28Za20ZwqFg28fA-EBM-I")
+BOT_TOKEN = os.environ.get("BOT_TOKEN")
 CHANNEL_USERNAME = "@khwarizmiacademy"
 CHANNEL_LINK = "https://t.me/khwarizmiacademy"
 POINTS_PER_REFERRAL = 1
