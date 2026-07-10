@@ -316,7 +316,27 @@ async def users(update: Update, context: ContextTypes.DEFAULT_TYPE):
         lines.append(f"• {uname or 'unknown'} (id: {uid}) — {pts} pts")
     await update.message.reply_text("\n".join(lines))
 
-
+async def users(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Admin only: see all users ranked by points."""
+    if update.effective_user.id not in ADMIN_USER_IDS:
+        return
+    conn = sqlite3.connect(DB_FILE)
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT username, points,
+               (SELECT COUNT(*) FROM users u2 WHERE u2.referred_by = u1.user_id AND u2.joined_channel = 1) as referrals
+        FROM users u1
+        ORDER BY points DESC
+    """)
+    rows = cur.fetchall()
+    conn.close()
+    if not rows:
+        await update.message.reply_text("No users yet.")
+        return
+    lines = [f"👥 All users ({len(rows)} total):\n"]
+    for i, (uname, pts, refs) in enumerate(rows, 1):
+        lines.append(f"{i}. {uname or 'unknown'} — {pts} pts ({refs} referrals)")
+    await update.message.reply_text("\n".join(lines))
 # ---------- MAIN ----------
 def main():
     init_db()
