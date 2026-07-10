@@ -21,7 +21,8 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandler, ContextTypes
 
 # ============ CONFIGURATION ============
-BOT_TOKEN = "8758193849:AAFakJ058SgRLV28Za20ZwqFg28fA-EBM-I"
+import os
+   BOT_TOKEN = os.environ.get("8758193849:AAFakJ058SgRLV28Za20ZwqFg28fA-EBM-I")
 CHANNEL_USERNAME = "@khwarizmiacademy"
 CHANNEL_LINK = "https://t.me/khwarizmiacademy"
 POINTS_PER_REFERRAL = 1
