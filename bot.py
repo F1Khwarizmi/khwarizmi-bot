@@ -253,6 +253,12 @@ def main():
     app.add_handler(CommandHandler("users", users))
     app.add_handler(CallbackQueryHandler(check_membership_callback, pattern="^check_membership$"))
     logger.info("Bot is starting...")
+    import threading
+    import http.server
+    def run_server():
+        server = http.server.HTTPServer(('0.0.0.0', 8080), http.server.BaseHTTPRequestHandler)
+        server.serve_forever()
+    threading.Thread(target=run_server, daemon=True).start()
     app.run_polling()
 
 
